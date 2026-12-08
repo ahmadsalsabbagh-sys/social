@@ -3,41 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل فيديوهات إنستغرام وفيسبوك</title>
+  <title>InstaSave Pro — تحميل إنستغرام وفيسبوك</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
-  <main class="container">
-    <div class="card">
-      <div class="badge">IG &amp; FB Downloader</div>
-      <h1>تحميل الفيديوهات والريلز</h1>
-      <p class="subtitle">الصق رابط الفيديو من إنستغرام أو فيسبوك وسيتم تجهيزه للتحميل فوراً.</p>
+  <div class="layout">
+    <aside class="ig-sidebar">
+      <div class="ig-logo">
+        <span class="ig-logo-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="ig-logo-text">InstaSave</span>
+      </div>
+      <nav class="ig-nav">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.1L2 10.6V22h7v-6h6v6h7V10.6L12 2.1z"/></svg>
+          <span>الرئيسية</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>ريلز إنستغرام</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          <span>فيديوهات فيسبوك</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>صوت MP3</span>
+        </div>
+      </nav>
+      <div class="ig-sidebar-foot">متوافق مع الآيفون iOS والأندرويد</div>
+    </aside>
 
-      <form id="downloadForm" class="form-group">
-        <div class="input-wrapper">
-          <input
-            type="url"
-            id="videoUrl"
-            placeholder="https://www.instagram.com/reel/..."
-            required
-            autocomplete="off"
-          />
-          <button type="button" id="pasteBtn" class="paste-btn" title="لصق الرابط">لصق</button>
+    <main class="ig-feed">
+      <header class="mobile-header">
+        <div class="ig-logo-text">InstaSave</div>
+        <span class="ios-pill">iOS Ready</span>
+      </header>
+
+      <div class="stories-strip">
+        <div class="story-chip"><div class="story-ring"><span>Reels</span></div><small>إنستغرام</small></div>
+        <div class="story-chip"><div class="story-ring fb"><span>FB</span></div><small>فيسبوك</small></div>
+        <div class="story-chip"><div class="story-ring hd"><span>MP4</span></div><small>فيديو H.264</small></div>
+        <div class="story-chip"><div class="story-ring mp3"><span>MP3</span></div><small>صوت نقي</small></div>
+      </div>
+
+      <section class="search-card">
+        <form id="previewForm" class="link-form">
+          <div class="input-box">
+            <input type="url" id="videoUrl" placeholder="ضع رابط الفيديو من إنستغرام أو فيسبوك..." required autocomplete="off" />
+            <button type="button" id="pasteBtn" class="paste-btn">لصق</button>
+          </div>
+          <button type="submit" id="previewBtn" class="ig-primary-btn">
+            <span id="previewBtnText">عرض المعاينة</span>
+            <span class="spinner hidden" id="previewSpinner"></span>
+          </button>
+        </form>
+        <div id="statusAlert" class="alert hidden"></div>
+      </section>
+
+      <article id="previewCard" class="post-card hidden">
+        <div class="post-header">
+          <div class="post-user">
+            <div class="avatar-ring"><div class="avatar-inner" id="avatarLetter">I</div></div>
+            <div class="user-meta">
+              <div class="username-row">
+                <strong id="postAuthor">@creator</strong>
+                <span class="verified-dot" title="تم التحقق">✓</span>
+              </div>
+              <span class="platform-sub" id="postPlatform">Instagram</span>
+            </div>
+          </div>
+          <div class="duration-badge" id="postDuration"></div>
         </div>
 
-        <button type="submit" id="submitBtn" class="submit-btn">
-          <span class="btn-text">تحميل الفيديو</span>
-          <span class="spinner hidden" id="spinner"></span>
-        </button>
-      </form>
+        <div class="post-media" id="postMediaBox">
+          <img id="postThumb" alt="معاينة الفيديو" />
+          <div class="media-fallback hidden" id="mediaFallback">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>فيديو جاهز للتحميل</span>
+          </div>
+          <div class="media-tag">H.264 • متوافق مع الآيفون</div>
+        </div>
 
-      <div id="statusBox" class="status-box hidden"></div>
+        <div class="post-body">
+          <p class="post-caption" id="postTitle"></p>
 
-      <footer class="note">
-        مخصص للأرشفة والاستخدام الشخصي فقط.
-      </footer>
-    </div>
-  </main>
+          <div class="download-options">
+            <button type="button" class="dl-btn dl-mp4" id="dlMp4Btn">
+              <span class="dl-left">
+                <span class="format-pill mp4-pill">MP4</span>
+                <span class="dl-labels">
+                  <strong>فيديو</strong>
+                  <small>أعلى دقة • يشتغل ويحفظ في ألبوم الآيفون</small>
+                </span>
+              </span>
+              <span class="dl-action" id="mp4ActionText">تحميل</span>
+            </button>
+
+            <button type="button" class="dl-btn dl-mp3" id="dlMp3Btn">
+              <span class="dl-left">
+                <span class="format-pill mp3-pill">MP3</span>
+                <span class="dl-labels">
+                  <strong>صوت</strong>
+                  <small>استخراج المقطع الصوتي فقط</small>
+                </span>
+              </span>
+              <span class="dl-action" id="mp3ActionText">تحميل</span>
+            </button>
+          </div>
+
+          <div id="dlProgressBox" class="dl-progress hidden"></div>
+        </div>
+      </article>
+    </main>
+  </div>
 
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
